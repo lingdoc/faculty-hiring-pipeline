@@ -1,0 +1,4 @@
+design,n_candidates,mean_articles,median_articles,std_articles,articles_vs_composite_r
+1. Expanded Full Cohort (All Candidates),4926,4.3,3.0,3.87,0.8
+2. Broad University Transitions (Faculty + Postdocs),1761,4.39,3.0,3.56,0.804
+3. ORCID-Verified Tenure-Track Hires Only,311,4.32,4.0,3.2,0.837

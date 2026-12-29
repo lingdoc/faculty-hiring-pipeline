@@ -1,0 +1,43 @@
+TaxonomyValue,InstitutionName,OrdinalPrestigeRank,ProductionRank,NonAttritedFaculty
+Biological Sciences,Harvard,0,0.0,142
+Biological Sciences,Stanford,2,8.0,99
+Biological Sciences,UC Berkeley,3,1.0,137
+Computer Science,Stanford,0,3.0,208
+Computer Science,UC Berkeley,2,1.0,205
+Computer Science,Harvard,4,17.0,70
+Computer Science,Princeton,7,9.0,102
+Computer Science,University of Michigan,20,12.0,87
+Economics,Harvard,1,0.0,211
+Economics,Princeton,2,7.0,118
+Economics,Stanford,3,4.0,154
+Economics,UC Berkeley,7,3.0,154
+Economics,University of Michigan,12,11.0,86
+History,Harvard,0,0.0,280
+History,UC Berkeley,1,2.0,258
+History,Stanford,2,9.0,160
+History,Princeton,5,6.0,191
+History,University of Michigan,7,7.0,164
+Linguistics,Harvard,0,8.0,17
+Linguistics,Stanford,3,3.0,34
+Linguistics,UC Berkeley,4,1.0,52
+Linguistics,University of Michigan,22,13.0,13
+Philosophy,Princeton,0,1.0,108
+Philosophy,Harvard,1,0.0,111
+Philosophy,UC Berkeley,2,5.0,67
+Philosophy,University of Michigan,9,6.0,53
+Philosophy,Stanford,12,15.0,48
+Political Science,Stanford,0,6.0,114
+Political Science,Princeton,2,7.0,133
+Political Science,Harvard,3,0.0,245
+Political Science,UC Berkeley,5,1.0,191
+Political Science,University of Michigan,9,2.0,141
+Psychology,Harvard,0,3.0,113
+Psychology,Stanford,1,5.0,126
+Psychology,UC Berkeley,4,6.0,100
+Psychology,Princeton,5,49.0,36
+Psychology,University of Michigan,9,0.0,162
+Sociology,Harvard,0,4.0,96
+Sociology,UC Berkeley,1,1.0,159
+Sociology,Princeton,2,15.0,55
+Sociology,University of Michigan,4,2.0,106
+Sociology,Stanford,5,14.0,57

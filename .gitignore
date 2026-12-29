@@ -1,0 +1,14 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Environment secrets (never commit API keys)
+.env
+*.env
+
+# Raw downloaded ZIP archives and intermediate API caches (re-creatable via --force)
+data/raw/

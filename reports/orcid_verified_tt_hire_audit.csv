@@ -1,0 +1,8 @@
+metric,placed_mean (n=311),placed_median,unplaced_mean (n=4615),unplaced_median,mann_whitney_p
+prehire_total_works,6.78,6.0,7.09,6.0,0.6874
+prehire_articles,4.32,4.0,4.3,3.0,0.0521
+prehire_books_chapters,0.59,0.0,0.65,0.0,0.0526
+prehire_solo_works,2.71,2.0,2.18,1.0,0.0
+prehire_first_author_works,4.19,3.0,3.65,2.0,0.0
+prehire_citations,185.63,54.0,359.23,94.0,0.0
+prehire_grants_linked,0.0,0.0,0.0,0.0,1.0
