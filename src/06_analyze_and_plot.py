@@ -205,8 +205,78 @@ def plot_multiyear_trends() -> None:
     fig.savefig(REPORTS_DIR / "fig3_multiyear_stocks_flows_2016_2023.png", bbox_inches="tight")
     plt.close(fig)
 
+def plot_hired_only_top50_rho() -> None:
+    """
+    Plots Spearman correlations (rho) between pre-hire output and hiring department
+    prestige among Top-50 hires only (flipped so positive = higher prestige / closer to #1).
+    """
+    csv_path = REPORTS_DIR / "wsj_hired_only_top50_by_discipline.csv"
+    if not csv_path.exists():
+        print("Skipping Fig 5 (run src/08_replicate_wsj_hired_only_by_discipline.py first).")
+        return
+
+    df = pd.read_csv(csv_path).copy()
+    # Flip sign from rank number (#1 = best) to prestige direction (+ = higher prestige)
+    df["articles_vs_prestige_rho"] = -df["articles_vs_rank_rho"]
+    df["solo_vs_prestige_rho"] = -df["solo_vs_rank_rho"]
+    df = df.sort_values("articles_vs_prestige_rho")
+
+    labels = [f"{d.replace('_', ' ')} (n={n})" for d, n in zip(df["discipline"], df["n_top50_hires"])]
+
+    y = range(len(df))
+    fig, ax = plt.subplots(figsize=(9.8, 4.8))
+
+    ax.axvline(0, color="#333333", linestyle="--", linewidth=1, alpha=0.7)
+    ax.barh([i - 0.17 for i in y], df["articles_vs_prestige_rho"], height=0.32, label="Pre-Hire Articles vs. Dept Prestige", color="#4C78A8")
+    ax.barh([i + 0.17 for i in y], df["solo_vs_prestige_rho"], height=0.32, label="Pre-Hire Solo Works vs. Dept Prestige", color="#F58518")
+
+    ax.set_yticks(list(y))
+    ax.set_yticklabels(labels)
+    ax.set_xlim(-0.42, 0.42)
+    ax.set_xlabel("Spearman Correlation (ρ) with Hiring Dept Prestige\n(← Negative = More Output → Lower Prestige | Positive = More Output → Higher Prestige →)")
+    ax.set_title("Hired-Only Top-50 Sample: Pre-Hire Output vs. Placement Prestige Across 7 Fields", pad=28)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2)
+    ax.grid(axis="x", alpha=0.3)
+
+    fig.tight_layout()
+    fig.savefig(REPORTS_DIR / "fig5_hired_only_top50_rho.png", bbox_inches="tight")
+    plt.close(fig)
+
+def plot_cohort_urm_placement() -> None:
+    """
+    Plots ORCID-verified tenure-track placement rates comparing Ph.D. departments with
+    above-median vs. below-median underrepresented minority (URM) graduation shares.
+    """
+    csv_path = REPORTS_DIR / "cohort_ipeds_demographic_exposure.csv"
+    if not csv_path.exists():
+        print("Skipping Fig 6 (run src/09_join_cohort_ipeds_demographics.py first).")
+        return
+
+    df = pd.read_csv(csv_path).sort_values("discipline")
+    labels = [f"{d.replace('_', ' ')}\n(n={n})" for d, n in zip(df["discipline"], df["n_candidates"])]
+
+    x = range(len(df))
+    width = 0.36
+
+    fig, ax = plt.subplots(figsize=(10.5, 4.8))
+    ax.bar([i - width / 2 for i in x], df["tt_hire_rate_high_urm_pct"], width=width, label="Above-Median URM Ph.D. Cohort", color="#2B5C8F")
+    ax.bar([i + width / 2 for i in x], df["tt_hire_rate_low_urm_pct"], width=width, label="Below-Median URM Ph.D. Cohort", color="#8C969E")
+
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(labels)
+    ax.set_ylabel("ORCID-Verified Tenure-Track Placement Rate (%)")
+    ax.set_title("Tenure-Track Placement Rate by Ph.D. Department URM Share (2019–2023 Cohorts)", pad=26)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2)
+    ax.grid(axis="y", alpha=0.3)
+
+    fig.tight_layout()
+    fig.savefig(REPORTS_DIR / "fig6_cohort_urm_placement.png", bbox_inches="tight")
+    plt.close(fig)
+
 if __name__ == "__main__":
     audit_openalex_cohort()
     plot_stocks_vs_flows_2023()
     plot_multiyear_trends()
+    plot_hired_only_top50_rho()
+    plot_cohort_urm_placement()
     print(f"\nSaved audit tables and charts to {REPORTS_DIR}/")

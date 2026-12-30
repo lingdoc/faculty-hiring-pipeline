@@ -1,0 +1,8 @@
+discipline,n_candidates,median_dept_urm_pct,tt_hire_rate_high_urm_pct,tt_hire_rate_low_urm_pct,urm_vs_tt_hire_rho,urm_vs_tt_hire_p,urm_vs_articles_rho,urm_vs_articles_p
+Biology,561,14.1,3.1,1.9,0.004,0.9174,0.029,0.4993
+Computer_Science,648,6.8,2.0,3.4,-0.048,0.2252,-0.072,0.0653
+Economics,57,14.3,8.8,0.0,0.188,0.1617,0.204,0.1279
+History,795,17.2,5.3,9.3,-0.039,0.2705,-0.024,0.4984
+Linguistics,710,7.1,7.7,7.4,0.013,0.7257,-0.044,0.2448
+Philosophy,619,7.7,8.9,11.2,-0.05,0.2118,0.07,0.0802
+Sociology_PoliSci,510,16.7,7.3,8.4,-0.031,0.4863,0.014,0.7502
